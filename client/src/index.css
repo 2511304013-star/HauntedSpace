@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0f;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(92, 26, 130, 0.22), transparent 42%),
+      radial-gradient(circle at 82% 24%, rgba(179, 18, 45, 0.16), transparent 40%),
+      radial-gradient(circle at 50% 88%, rgba(159, 232, 224, 0.08), transparent 45%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom dark horror scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #271e38;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b3122d;
+}
+
+/* Hide horizontal scrollbar on carousels while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle film grain & star-dust texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.star-dust {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 38% 68%, rgba(159, 232, 224, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 66% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 84% 74%, rgba(159, 232, 224, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 51% 43%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 92% 31%, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 420px 420px;
+}
+
+@keyframes fogDrift {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1.03);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+.animate-fog {
+  animation: fogDrift 20s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(16, 13, 26, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(159, 232, 224, 0.12);
+}
+
+.text-glow-blood {
+  text-shadow: 0 0 24px rgba(179, 18, 45, 0.7);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 18px rgba(159, 232, 224, 0.45);
+}
