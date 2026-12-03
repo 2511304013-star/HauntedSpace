@@ -206,12 +206,17 @@ Run from the root directory:
    - Start Command: `npm start`
    - Add environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `COOKIE_NAME=haunted_token`, `CLIENT_URL=https://your-app.vercel.app`, `TMDB_API_KEY`, `TMDB_BASE_URL`, `TMDB_IMAGE_BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
 
-3. **Frontend (Vercel or Netlify)**
-   - Connect your repo with root directory `client`.
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-   - Set environment variable: `VITE_API_URL=https://your-api.onrender.com/api`.
-   - *Note*: Ensure `CLIENT_URL` on Render matches your exact Vercel/Netlify origin (no trailing slash) so `httpOnly` cookies (`SameSite=None; Secure`) work across domains over HTTPS.
+3. **Frontend (Cloudflare Pages, Vercel, or Netlify)**
+   - **Option A — Deploy from Repo Root (Cloudflare Pages default)**:
+     - Build Command: `npm run build`
+     - Build Output Directory: `client/dist`
+     - Environment Variable: `VITE_API_URL=https://your-api.onrender.com/api`
+   - **Option B — Deploy with `client` as Root Directory (Vercel / Netlify / Cloudflare)**:
+     - Root Directory: `client`
+     - Build Command: `npm run build`
+     - Output Directory: `dist`
+     - Environment Variable: `VITE_API_URL=https://your-api.onrender.com/api`
+   - *Note*: Ensure `CLIENT_URL` on Render matches your exact deployed frontend origin (no trailing slash) so `httpOnly` cookies (`SameSite=None; Secure`) work across domains over HTTPS.
 
 ---
 

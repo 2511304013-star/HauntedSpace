@@ -7,7 +7,7 @@
     "dev": "concurrently -n \"SERVER,CLIENT\" -c \"red,cyan\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "server": "npm run dev --prefix server",
     "client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('client/node_modules/vite'))cp.execSync('npm install --prefix client --no-audit --no-fund',{stdio:'inherit'});cp.execSync('npm run build --prefix client',{stdio:'inherit'});\"",
     "start": "npm start --prefix server",
     "seed": "npm run seed --prefix server",
     "install:all": "npm install && npm install --prefix server && npm install --prefix client"
